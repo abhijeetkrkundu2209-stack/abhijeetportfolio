@@ -1,0 +1,193 @@
+:root {
+  --bg-primary: #000000;
+  --bg-secondary: #222226;
+  --bg-tertiary: #111114;
+  --accent-gold: #d4af37;
+  --accent-bronze: #8e6d13;
+  --text-primary: #ffffff;
+  --text-secondary: #888888;
+  --glass-bg: rgba(15, 15, 15, 0.7);
+  --glass-border: rgba(212, 175, 55, 0.15);
+  --font-header: 'Playfair Display', serif;
+  --font-body: 'Inter', sans-serif;
+  --transition-main: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  --noise-filter: url(#noiseFilter);
+}
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: var(--accent-gold);
+  z-index: 2000;
+  transition: width 0.1s ease-out;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.03;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3Base%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  z-index: 10000;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  cursor: none;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg-primary);
+}
+
+body {
+  background-color: var(--bg-primary);
+  background-image: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.02) 0%, transparent 100%);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Cursor */
+.custom-cursor {
+  width: 20px;
+  height: 20px;
+  background: var(--accent-gold);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: difference;
+  transition: transform 0.1s ease;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-header);
+  letter-spacing: -0.01em;
+}
+
+.premium-gradient {
+  background: linear-gradient(135deg, #f1d38e 0%, #d4af37 50%, #8e6d13 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 4rem;
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 3rem;
+  transition: var(--transition-main);
+}
+
+.glass-card:hover {
+  border-color: var(--accent-gold);
+  transform: translateY(-10px);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+}
+
+.premium-btn {
+  background: transparent;
+  border: 1px solid var(--accent-gold);
+  color: var(--accent-gold);
+  padding: 1rem 2.5rem;
+  border-radius: 100px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: var(--transition-main);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.premium-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100%;
+  background: var(--accent-gold);
+  transition: var(--transition-main);
+  z-index: -1;
+}
+
+.premium-btn:hover {
+  color: var(--bg-primary);
+}
+
+.premium-btn:hover::before {
+  width: 100%;
+}
+
+.dual-tone-dark {
+  background-color: var(--bg-primary);
+}
+
+.dual-tone-muted {
+  background-color: var(--bg-secondary);
+}
+
+.dual-tone-accent {
+  background-color: var(--bg-tertiary);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--accent-gold), var(--accent-bronze));
+  border-radius: 10px;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 2rem;
+  }
+
+  h1 {
+    font-size: 3rem !important;
+  }
+}
