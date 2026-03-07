@@ -27,26 +27,26 @@ const experiences = [
 
 const Experience = () => {
     return (
-        <section id="experience" style={{ padding: '15rem 0' }}>
+        <section id="experience" className="section-padding">
             <div className="container">
-                <div style={{ textAlign: 'center', marginBottom: '8rem' }}>
+                <div style={{ textAlign: 'center', marginBottom: 'clamp(4rem, 8vw, 8rem)' }}>
                     <motion.h2
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         className="premium-gradient"
-                        style={{ fontSize: '4rem', marginBottom: '1.5rem' }}
+                        style={{ marginBottom: '1.5rem' }}
                     >
                         Professional Journey
                     </motion.h2>
-                    <p style={{ color: 'var(--text-secondary)', fontSize: '1.2rem', maxWidth: '600px', margin: '0 auto' }}>
+                    <p style={{ color: 'var(--text-secondary)', maxWidth: '600px', margin: '0 auto' }}>
                         The evolution of a technical mind—from high-voltage circuits to high-performance code.
                     </p>
                 </div>
 
-                <div style={{ position: 'relative', maxWidth: '900px', margin: '0 auto' }}>
+                <div className="experience-timeline" style={{ position: 'relative', maxWidth: '900px', margin: '0 auto' }}>
                     {/* Visual Line */}
-                    <div style={{
+                    <div className="timeline-line" style={{
                         position: 'absolute',
                         left: '50%',
                         top: 0,
@@ -59,31 +59,33 @@ const Experience = () => {
                     {experiences.map((exp, idx) => (
                         <motion.div
                             key={idx}
-                            initial={{ opacity: 0, x: idx % 2 === 0 ? -50 : 50 }}
-                            whileInView={{ opacity: 1, x: 0 }}
+                            initial={{ opacity: 0, y: 50 }}
+                            whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.8, delay: idx * 0.2 }}
                             style={{
                                 display: 'flex',
                                 justifyContent: idx % 2 === 0 ? 'flex-end' : 'flex-start',
-                                marginBottom: '6rem',
-                                position: 'relative'
+                                marginBottom: 'clamp(3rem, 6vw, 6rem)',
+                                position: 'relative',
+                                width: '100%'
                             }}
+                            className="experience-item"
                         >
                             <div style={{
                                 width: '45%',
-                                padding: '3rem',
+                                padding: 'clamp(1.5rem, 3vw, 3rem)',
                                 textAlign: idx % 2 === 0 ? 'right' : 'left'
-                            }} className="glass-card">
-                                <div style={{ fontSize: '2rem', marginBottom: '1rem' }}>{exp.icon}</div>
-                                <div style={{ color: 'var(--accent-gold)', fontSize: '0.8rem', letterSpacing: '0.2em', marginBottom: '0.5rem' }}>{exp.year}</div>
-                                <h3 style={{ fontSize: '1.5rem', marginBottom: '1rem' }}>{exp.role}</h3>
-                                <div style={{ opacity: 0.6, fontSize: '0.9rem', marginBottom: '1.5rem', fontWeight: 'bold' }}>{exp.company}</div>
-                                <p style={{ color: 'var(--text-secondary)', lineHeight: '1.8' }}>{exp.description}</p>
+                            }} className="glass-card experience-card">
+                                <div style={{ fontSize: 'clamp(1.5rem, 2.5vw, 2rem)', marginBottom: '1rem' }}>{exp.icon}</div>
+                                <div style={{ color: 'var(--accent-gold)', fontSize: '0.65rem', letterSpacing: '0.2em', marginBottom: '0.5rem' }}>{exp.year}</div>
+                                <h3 style={{ fontSize: '1.2rem', marginBottom: '1rem' }}>{exp.role}</h3>
+                                <div style={{ opacity: 0.6, fontSize: '0.8rem', marginBottom: '1.5rem', fontWeight: 'bold' }}>{exp.company}</div>
+                                <p style={{ color: 'var(--text-secondary)', lineHeight: '1.8', fontSize: 'var(--fs-small)' }}>{exp.description}</p>
                             </div>
 
                             {/* Connector dot */}
-                            <div style={{
+                            <div className="timeline-dot" style={{
                                 position: 'absolute',
                                 left: '50%',
                                 top: '50%',
@@ -99,8 +101,26 @@ const Experience = () => {
                     ))}
                 </div>
             </div>
+
+            <style dangerouslySetInnerHTML={{
+                __html: `
+                @media (max-width: 768px) {
+                    .timeline-line { left: 20px !important; }
+                    .timeline-dot { left: 20px !important; }
+                    .experience-item { 
+                        justify-content: flex-start !important; 
+                        padding-left: 50px;
+                        box-sizing: border-box;
+                    }
+                    .experience-card { 
+                        width: 100% !important; 
+                        text-align: left !important;
+                    }
+                }
+            ` }} />
         </section>
     );
 };
+
 
 export default Experience;

@@ -12,6 +12,16 @@
   --font-body: 'Inter', sans-serif;
   --transition-main: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
   --noise-filter: url(#noiseFilter);
+
+  /* Responsive Font Sizes */
+  --fs-h1: clamp(3rem, 8vw, 6.5rem);
+  --fs-h2: clamp(2.2rem, 5vw, 4.5rem);
+  --fs-h3: clamp(1.5rem, 3vw, 2.5rem);
+  --fs-body: clamp(1rem, 1.2vw, 1.2rem);
+  --fs-small: clamp(0.7rem, 0.9vw, 0.9rem);
+
+  /* Spacing */
+  --section-padding: clamp(5rem, 12vw, 15rem);
 }
 
 .scroll-progress {
@@ -104,6 +114,81 @@ h4 {
   padding: 0 4rem;
 }
 
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1.5rem;
+  }
+}
+
+.section-padding {
+  padding: var(--section-padding) 0;
+}
+
+h1 {
+  font-size: var(--fs-h1);
+  line-height: 1.1;
+}
+
+h2 {
+  font-size: var(--fs-h2);
+  line-height: 1.2;
+}
+
+h3 {
+  font-size: var(--fs-h3);
+}
+
+p {
+  font-size: var(--fs-body);
+}
+
+/* Navbar Toggle */
+.mobile-nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 2001;
+}
+
+.mobile-nav-toggle span {
+  width: 30px;
+  height: 2px;
+  background: var(--accent-gold);
+  transition: var(--transition-main);
+}
+
+@media (max-width: 900px) {
+  .mobile-nav-toggle {
+    display: flex;
+  }
+
+  .nav-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 100%;
+    height: 100vh;
+    background: var(--bg-primary);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 3rem !important;
+    transition: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 2000;
+  }
+
+  .nav-menu.active {
+    right: 0;
+  }
+
+  .nav-menu li a {
+    font-size: 1.5rem !important;
+  }
+}
+
 .glass-card {
   background: var(--glass-bg);
   backdrop-filter: blur(20px);
@@ -189,5 +274,23 @@ h4 {
 
   h1 {
     font-size: 3rem !important;
+  }
+
+  .glass-card {
+    padding: 2rem;
+  }
+
+  .premium-btn {
+    padding: 0.8rem 1.8rem;
+    font-size: 0.7rem;
+  }
+
+  .custom-cursor {
+    display: none;
+    /* Hide custom cursor on mobile */
+  }
+
+  * {
+    cursor: auto !important;
   }
 }

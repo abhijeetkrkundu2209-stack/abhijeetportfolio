@@ -39,29 +39,40 @@ const projects = [
 
 const Projects = () => {
     return (
-        <section id="projects" style={{ padding: '15rem 0' }}>
+        <section id="projects" className="section-padding">
             <div className="container">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '6rem' }}>
+                <div style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'flex-end',
+                    marginBottom: 'clamp(3rem, 6vw, 6rem)',
+                    flexWrap: 'wrap',
+                    gap: '2rem'
+                }}>
                     <motion.div
                         initial={{ opacity: 0, x: -50 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                     >
-                        <h2 className="premium-gradient" style={{ fontSize: '4.5rem', marginBottom: '1rem' }}>Selected Works</h2>
-                        <p style={{ color: 'var(--text-secondary)', fontSize: '1.2rem', fontWeight: '300' }}>
+                        <h2 className="premium-gradient" style={{ marginBottom: '1rem' }}>Selected Works</h2>
+                        <p style={{ color: 'var(--text-secondary)', fontWeight: '300' }}>
                             Where engineering meet aesthetics.
                         </p>
                     </motion.div>
                     <motion.div
                         initial={{ opacity: 0 }}
                         whileInView={{ opacity: 1 }}
-                        style={{ color: 'var(--accent-gold)', fontSize: '0.8rem', letterSpacing: '0.2em' }}
+                        style={{ color: 'var(--accent-gold)', fontSize: '0.75rem', letterSpacing: '0.2em' }}
                     >
-                        (001 — 003)
+                        (001 — 004)
                     </motion.div>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))', gap: '4rem' }}>
+                <div style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 400px), 1fr))',
+                    gap: 'clamp(2rem, 4vw, 4rem)'
+                }}>
                     {projects.map((project, idx) => (
                         <motion.div
                             key={project.id}
@@ -72,7 +83,7 @@ const Projects = () => {
                             style={{ position: 'relative' }}
                         >
                             <div className="glass-card" style={{ padding: '0', overflow: 'hidden', height: '100%' }}>
-                                <div style={{ height: '350px', position: 'relative', overflow: 'hidden' }}>
+                                <div style={{ height: 'clamp(250px, 40vh, 350px)', position: 'relative', overflow: 'hidden' }}>
                                     <img
                                         src={project.image}
                                         alt={project.title}
@@ -98,16 +109,16 @@ const Projects = () => {
                                     </div>
                                 </div>
 
-                                <div style={{ padding: '3rem' }}>
-                                    <div style={{ display: 'flex', gap: '1rem', marginBottom: '1.5rem' }}>
+                                <div style={{ padding: 'clamp(1.5rem, 3vw, 3rem)' }}>
+                                    <div style={{ display: 'flex', gap: '0.8rem', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
                                         {project.tags.map(tag => (
                                             <span key={tag} style={{ fontSize: '0.6rem', color: 'var(--accent-gold)', border: '1px solid rgba(212, 175, 55, 0.3)', padding: '4px 12px', borderRadius: '100px', letterSpacing: '0.1em' }}>
                                                 {tag}
                                             </span>
                                         ))}
                                     </div>
-                                    <h3 style={{ fontSize: '2.25rem', marginBottom: '1.5rem' }}>{project.title}</h3>
-                                    <p style={{ color: 'var(--text-secondary)', marginBottom: '2.5rem', lineHeight: '1.8', fontSize: '1rem', fontWeight: '300' }}>
+                                    <h3 style={{ marginBottom: '1.5rem' }}>{project.title}</h3>
+                                    <p style={{ color: 'var(--text-secondary)', marginBottom: '2.5rem', lineHeight: '1.8', fontWeight: '300' }}>
                                         {project.description}
                                     </p>
                                     <button className="premium-btn" style={{ fontSize: '0.7rem', padding: '0.8rem 2rem' }}>Experience Case Study</button>
@@ -120,5 +131,6 @@ const Projects = () => {
         </section>
     );
 };
+
 
 export default Projects;
